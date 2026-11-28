@@ -34,7 +34,7 @@ class MathFunc:
         df_lambda = sy.lambdify(x, df)
         #first guess
         x_n = x_0 - (f_lambda(x_0) / df_lambda(x_0))
-        for i in range(n):
+        for i in range(n - 1):  # the first step above counts as iteration 1, giving n in total
             x_n = x_n - (f_lambda(x_n) / df_lambda(x_n))
         return x_n
 

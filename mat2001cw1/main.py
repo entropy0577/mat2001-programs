@@ -10,9 +10,11 @@ import exceptions
 def tri_diag_solver(a: npt.NDArray, b: npt.NDArray, c: npt.NDArray, r: npt.NDArray) -> npt.NDArray[any]:
     """Takes 4 vectors, 2 of length n, two of length n-1.
     Solves the system Mx = r, where M is the tri-diagonal matrix corresponding to the first 3 vectors this solution is then returned"""
+    # Work on float copies so integer inputs are not truncated and the caller's arrays are left unchanged
+    a, b, c, r = (np.asarray(v, dtype=float).copy() for v in (a, b, c, r))
     n = len(r)
     if not a.shape == c.shape:  # A simple sanity check to ensure a and c are the same length
-        raise exceptions.NonMatchingLengthError
+        raise exceptions.NonMatchingLengthError(a, c)
 
     for i in range(1, n):
         omega = a[i - 1] / b[i - 1]

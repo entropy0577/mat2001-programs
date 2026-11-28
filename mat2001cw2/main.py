@@ -21,7 +21,8 @@ def main():
     # creates the diagonal matrix with right dimension
     j = np.hstack([np.diag(j), np.asarray([[0,0,0]]).transpose()])
 
-    print(i @ j @ k.transpose())
+    # np.linalg.svd returns V^T already, so no transpose is needed
+    print(i @ j @ k)
     
     z = y.newton_raphson('x**3 - 2', 4, 2)
 
